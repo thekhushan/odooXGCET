@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Dashboard...</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="auth-card" style="text-align: center;">
+      <div class="logo" style="margin: 0 auto 24px;">
+        <div class="spinner" style="border-color: rgba(255,255,255,0.3); border-top-color: white;"></div>
+      </div>
+      <h2 style="margin-bottom: 8px;">Loading Dashboard</h2>
+      <p style="color: #6b7280;">Please wait while we redirect you...</p>
+    </div>
+  </div>
+
+  <script>
+    // Check authentication
+    const token = localStorage.getItem("access_token");
+    const role = localStorage.getItem("role");
+
+    if (!token) {
+      window.location.href = "index.html";
+    } else {
+      // Small delay for better UX
+      setTimeout(() => {
+        if (role === "employee") {
+          location.href = "employee.html";
+        } else if (role === "admin" || role === "hr") {
+          location.href = "admin.html";
+        } else {
+          // Default to employee if role is unclear
+          location.href = "employee.html";
+        }
+      }, 500);
+    }
+  </script>
+</body>
+</html>
